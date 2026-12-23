@@ -1,5 +1,8 @@
 package com.artisaniron.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Product {
     private String id;
     private String slug;
@@ -12,6 +15,7 @@ public class Product {
     private boolean featured;
     private int sortOrder;
     private long createdAt;
+    private List<String> galleryImages = new ArrayList<>();
 
     public Product() {
     }
@@ -116,5 +120,13 @@ public class Product {
 
     public void setCreatedAt(long createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public List<String> getGalleryImages() {
+        return galleryImages;
+    }
+
+    public void setGalleryImages(List<String> galleryImages) {
+        this.galleryImages = galleryImages == null ? new ArrayList<>() : galleryImages;
     }
 }

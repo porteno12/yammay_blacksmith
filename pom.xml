@@ -71,6 +71,13 @@
             <version>${firebase.version}</version>
         </dependency>
 
+        <!-- Photo resizing that respects the camera's rotation tag -->
+        <dependency>
+            <groupId>net.coobird</groupId>
+            <artifactId>thumbnailator</artifactId>
+            <version>0.4.20</version>
+        </dependency>
+
         <!-- Caffeine Cache -->
         <dependency>
             <groupId>com.github.ben-manes.caffeine</groupId>

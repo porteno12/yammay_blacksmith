@@ -22,6 +22,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Same limit as spring.servlet.multipart.max-file-size, checked before uploading.
+    const MAX_FILE_BYTES = 10 * 1024 * 1024;
+    document.querySelectorAll('input[type="file"]').forEach(input => {
+        input.addEventListener('change', () => {
+            const tooBig = [...input.files].find(file => file.size > MAX_FILE_BYTES);
+            input.setCustomValidity(tooBig ? `הקובץ ${tooBig.name} גדול מ-10MB. בחרו קובץ קטן יותר.` : '');
+            input.reportValidity();
+        });
+    });
+
+    const mainImage = document.querySelector('.main-image');
+    const thumbs = document.querySelectorAll('.thumbs button');
+    thumbs.forEach(button => button.addEventListener('click', () => {
+        mainImage.src = button.querySelector('img').src;
+        thumbs.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    }));
+
     document.querySelectorAll('form[data-busy]').forEach(form => {
         form.addEventListener('submit', () => {
             const button = form.querySelector('button[type="submit"]');

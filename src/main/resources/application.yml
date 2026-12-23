@@ -5,6 +5,10 @@ firebase:
 spring:
   application:
     name: artisan-iron-web
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 65MB
   thymeleaf:
     cache: true
     mode: HTML

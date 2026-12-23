@@ -2,67 +2,92 @@
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/base}">
 <head>
-    <title>הוספת מוצר</title>
+    <title th:text="${product.id} != null ? 'עריכת מוצר' : 'הוספת מוצר'"></title>
 </head>
 <body>
     <div layout:fragment="content">
         <section class="page admin">
             <div class="container">
-                <div class="page-head"><h1>הוספת מוצר</h1></div>
+                <div class="page-head"><h1 th:text="${product.id} != null ? 'עריכת מוצר' : 'הוספת מוצר'"></h1></div>
+                <p th:if="${successMessage}" class="notice" role="status" th:text="${successMessage}"></p>
+                <p th:if="${errorMessage}" class="notice notice-error" role="alert" th:text="${errorMessage}"></p>
 
                 <form th:action="@{/admin/products}" method="post" enctype="multipart/form-data" class="form" data-busy="שומר...">
+                    <input type="hidden" name="id" th:if="${product.id} != null" th:value="${product.id}">
                     <div class="form-group">
                         <label for="slug">כתובת באנגלית (slug)</label>
-                        <input type="text" id="slug" name="slug" class="form-input" required placeholder="לדוגמה: gate-pompiya">
+                        <input type="text" id="slug" name="slug" class="form-input" required placeholder="לדוגמה: garden-gate" pattern="[a-z0-9\-]+" title="אותיות קטנות באנגלית, ספרות ומקפים" dir="ltr" th:value="${product.slug}">
                     </div>
 
                     <div class="form-group">
                         <label for="name">שם</label>
-                        <input type="text" id="name" name="name" class="form-input" required>
+                        <input type="text" id="name" name="name" class="form-input" required th:value="${product.name}">
                     </div>
 
                     <div class="form-group">
                         <label for="description">תיאור</label>
-                        <textarea id="description" name="description" class="form-textarea" rows="4" required></textarea>
+                        <textarea id="description" name="description" class="form-textarea" rows="4" required th:text="${product.description}"></textarea>
                     </div>
 
                     <div class="form-group">
                         <label for="materials">חומרים</label>
-                        <input type="text" id="materials" name="materials" class="form-input" required>
+                        <input type="text" id="materials" name="materials" class="form-input" required th:value="${product.materials}">
                     </div>
 
                     <div class="form-group">
                         <label for="price">מחיר</label>
-                        <input type="number" id="price" name="price" class="form-input" step="0.01" required>
+                        <input type="number" id="price" name="price" class="form-input" step="0.01" min="0" required th:value="${product.price == 0 ? '' : product.price}">
                     </div>
 
                     <div class="form-group">
                         <label for="categorySlug">קטגוריה</label>
                         <select id="categorySlug" name="categorySlug" class="form-input" required>
                             <option value="">בחר...</option>
-                            <option th:each="category : ${categories}" th:value="${category.slug}" th:text="${category.name}"></option>
+                            <option th:each="category : ${categories}" th:value="${category.slug}" th:text="${category.name}" th:selected="${category.slug == product.categorySlug}"></option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="image">תמונה</label>
-                        <input type="file" id="image" name="image" class="form-input" accept="image/*" required>
+                        <label for="image" th:text="${product.imageBase64 != null} ? 'תמונה ראשית (השאירו ריק כדי לשמור את הקיימת)' : 'תמונה ראשית'"></label>
+                        <img th:if="${product.imageBase64 != null}" th:src="'data:image/jpeg;base64,' + ${product.imageBase64}" alt="התמונה הנוכחית" class="current-image">
+                        <input type="file" id="image" name="image" class="form-input" accept="image/jpeg,image/png" th:required="${product.imageBase64 == null}">
+                        <p class="hint">JPG או PNG, עד 10MB</p>
                     </div>
 
                     <div class="form-group">
                         <label for="featured" class="check">
-                            <input type="checkbox" id="featured" name="featured" value="true">
+                            <input type="checkbox" id="featured" name="featured" value="true" th:checked="${product.featured}">
                             הצג כמוצר מובחר
                         </label>
                     </div>
 
                     <div class="form-group">
                         <label for="sortOrder">סדר מיון</label>
-                        <input type="number" id="sortOrder" name="sortOrder" class="form-input" value="0">
+                        <input type="number" id="sortOrder" name="sortOrder" class="form-input" th:value="${product.sortOrder}">
                     </div>
 
                     <div class="btn-row"><button type="submit" class="btn btn-primary btn-large">שמירת מוצר</button><a th:href="@{/admin/products}" class="btn btn-large">ביטול</a></div>
                 </form>
+
+                <section th:if="${product.id} != null" class="extra-images">
+                    <h2>תמונות נוספות</h2>
+                    <ul th:unless="${#lists.isEmpty(product.galleryImages)}" class="extra-images-list">
+                        <li th:each="img, iter : ${product.galleryImages}">
+                            <img th:src="'data:image/jpeg;base64,' + ${img}" th:alt="'תמונה נוספת ' + ${iter.count}">
+                            <form method="post" th:action="@{/admin/products/{id}/images/{index}/delete(id=${product.id},index=${iter.index})}">
+                                <button type="submit" class="btn btn-small btn-danger" th:attr="aria-label='מחיקת תמונה נוספת ' + ${iter.count}" onclick="return confirm('למחוק את התמונה?')">מחיקה</button>
+                            </form>
+                        </li>
+                    </ul>
+                    <form th:if="${#lists.size(product.galleryImages) < maxGalleryImages}" method="post" th:action="@{/admin/products/{id}/images(id=${product.id})}" enctype="multipart/form-data" class="form" data-busy="מעלה...">
+                        <div class="form-group">
+                            <label for="images" th:text="'הוספת תמונות (נשארו ' + ${maxGalleryImages - #lists.size(product.galleryImages)} + ' מתוך ' + ${maxGalleryImages} + ')'"></label>
+                            <input type="file" id="images" name="images" class="form-input" accept="image/jpeg,image/png" multiple required>
+                            <p class="hint">JPG או PNG, עד 10MB לתמונה</p>
+                        </div>
+                        <button type="submit" class="btn">העלאת תמונות</button>
+                    </form>
+                </section>
             </div>
         </section>
     </div>

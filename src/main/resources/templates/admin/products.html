@@ -12,6 +12,8 @@
                     <h1>ניהול מוצרים</h1>
                     <a th:href="@{/admin/products/new}" class="btn btn-primary">הוספת מוצר</a>
                 </div>
+                <p th:if="${successMessage}" class="notice" role="status" th:text="${successMessage}"></p>
+                <p th:if="${errorMessage}" class="notice notice-error" role="alert" th:text="${errorMessage}"></p>
                 <div class="table-wrap" th:unless="${#lists.isEmpty(products)}">
                     <table class="table">
                         <thead><tr><th>שם</th><th>קטגוריה</th><th>מחיר</th><th>פעולות</th></tr></thead>
@@ -20,7 +22,8 @@
                                 <td th:text="${product.name}"></td>
                                 <td th:text="${@productService.getCategoryBySlug(product.categorySlug).orElse(null)?.name}"></td>
                                 <td th:text="${#numbers.formatDecimal(product.price, 1, 'COMMA', product.price % 1 == 0 ? 0 : 2, 'POINT')} + ' ₪'"></td>
-                                <td>
+                                <td class="row-actions">
+                                    <a th:href="@{/admin/products/{id}/edit(id=${product.id})}" class="btn btn-small">עריכה</a>
                                     <form method="post" th:action="@{/admin/products/{id}/delete(id=${product.id})}">
                                         <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('למחוק את המוצר? אי אפשר לשחזר.')">מחיקה</button>
                                     </form>

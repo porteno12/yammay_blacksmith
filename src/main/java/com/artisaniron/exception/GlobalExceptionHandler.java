@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -17,6 +18,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({ProductNotFoundException.class, NoResourceFoundException.class})
     public ModelAndView handleNotFound(Exception ex) {
         return new ModelAndView("error/404", HttpStatus.NOT_FOUND);
+    }
+
+    // The browser checks the size first; this covers uploads that get past it.
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ModelAndView handleUploadTooLarge(MaxUploadSizeExceededException ex) {
+        return new ModelAndView("error/413", HttpStatus.PAYLOAD_TOO_LARGE);
     }
 
     @ExceptionHandler(Exception.class)

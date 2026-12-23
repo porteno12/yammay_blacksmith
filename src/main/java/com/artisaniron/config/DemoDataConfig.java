@@ -62,6 +62,11 @@ public class DemoDataConfig {
         }
 
         @Override
+        public Optional<Product> findById(String id) {
+            return Optional.ofNullable(products.get(id));
+        }
+
+        @Override
         public Optional<Product> findBySlug(String slug) {
             return findAll().stream().filter(p -> slug.equals(p.getSlug())).findFirst();
         }

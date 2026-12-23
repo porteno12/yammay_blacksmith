@@ -10,7 +10,13 @@
             <div class="container">
                 <a th:href="@{/gallery}" class="back-link">חזרה לכל העבודות</a>
                 <div class="product-detail-content">
-                    <img th:src="'data:image/jpeg;base64,' + ${product.imageBase64}" th:alt="${product.name}" class="main-image">
+                    <div>
+                        <img th:src="'data:image/jpeg;base64,' + ${product.imageBase64}" th:alt="${product.name}" class="main-image">
+                        <div class="thumbs" th:unless="${#lists.isEmpty(product.galleryImages)}">
+                            <button type="button" aria-label="תמונה 1" aria-pressed="true"><img th:src="'data:image/jpeg;base64,' + ${product.imageBase64}" alt=""></button>
+                            <button type="button" th:each="img, iter : ${product.galleryImages}" th:attr="aria-label='תמונה ' + ${iter.count + 1}" aria-pressed="false"><img th:src="'data:image/jpeg;base64,' + ${img}" alt=""></button>
+                        </div>
+                    </div>
                     <div class="product-detail-info">
                         <h1 th:text="${product.name}"></h1>
                         <p class="price" th:text="${#numbers.formatDecimal(product.price, 1, 'COMMA', product.price % 1 == 0 ? 0 : 2, 'POINT')} + ' ₪'"></p>

@@ -2,62 +2,53 @@
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/base}">
 <head>
-    <title>צור קשר - Artisan Iron</title>
+    <title>צור קשר</title>
 </head>
 <body>
     <div layout:fragment="content">
-        <section class="contact-page">
+        <section class="page">
             <div class="container">
-                <h1>צור קשר</h1>
-
+                <div class="page-head"><h1>צור קשר</h1></div>
                 <div class="contact-content">
-                    <div class="contact-form-section">
-                        <h2>שלח לנו הודעה</h2>
-                        <form th:action="@{/contact}" method="post" th:object="${contactForm}" class="form">
-                            <div class="form-group">
-                                <label for="senderName">שם</label>
-                                <input type="text" id="senderName" th:field="*{senderName}" class="form-input" required>
-                                <span th:if="${#fields.hasErrors('senderName')}" th:errors="*{senderName}" class="error"></span>
-                            </div>
-
+                    <form th:action="@{/contact}" method="post" th:object="${contactForm}" class="form" data-busy="שולח...">
+                        <div class="form-group">
+                            <label for="senderName">שם</label>
+                            <input type="text" id="senderName" th:field="*{senderName}" class="form-input" required th:attr="aria-describedby=${#fields.hasErrors('senderName')} ? 'senderName-error', aria-invalid=${#fields.hasErrors('senderName')} ? 'true'">
+                            <span th:if="${#fields.hasErrors('senderName')}" th:errors="*{senderName}" class="error" id="senderName-error"></span>
+                        </div>
+                        <div class="form-row">
                             <div class="form-group">
                                 <label for="email">דוא״ל</label>
-                                <input type="email" id="email" th:field="*{email}" class="form-input" required>
-                                <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></span>
+                                <input type="email" id="email" th:field="*{email}" class="form-input" required th:attr="aria-describedby=${#fields.hasErrors('email')} ? 'email-error', aria-invalid=${#fields.hasErrors('email')} ? 'true'">
+                                <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error" id="email-error"></span>
                             </div>
-
                             <div class="form-group">
-                                <label for="phone">טלפון</label>
-                                <input type="tel" id="phone" th:field="*{phone}" class="form-input">
-                                <span th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" class="error"></span>
+                                <label for="phone">טלפון (לא חובה)</label>
+                                <input type="tel" id="phone" th:field="*{phone}" class="form-input" th:attr="aria-describedby=${#fields.hasErrors('phone')} ? 'phone-error', aria-invalid=${#fields.hasErrors('phone')} ? 'true'">
+                                <span th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" class="error" id="phone-error"></span>
                             </div>
-
-                            <div class="form-group">
-                                <label for="message">הודעה</label>
-                                <textarea id="message" th:field="*{message}" class="form-textarea" rows="5" required></textarea>
-                                <span th:if="${#fields.hasErrors('message')}" th:errors="*{message}" class="error"></span>
-                            </div>
-
-                            <button type="submit" class="btn btn-primary">שלח הודעה</button>
-                        </form>
-                    </div>
-
-                    <div class="contact-info-section">
-                        <h2>פרטי קשר</h2>
-                        <div class="info-item">
-                            <h3>טלפון</h3>
-                            <a href="tel:+15550198">+1 555-0198</a>
                         </div>
-                        <div class="info-item">
-                            <h3>דוא״ל</h3>
-                            <a href="mailto:forge@artisaniron.com">forge@artisaniron.com</a>
+                        <div class="form-group">
+                            <label for="message">הודעה</label>
+                            <textarea id="message" th:field="*{message}" class="form-textarea" rows="6" required th:attr="aria-describedby=${#fields.hasErrors('message')} ? 'message-error', aria-invalid=${#fields.hasErrors('message')} ? 'true'"></textarea>
+                            <span th:if="${#fields.hasErrors('message')}" th:errors="*{message}" class="error" id="message-error"></span>
                         </div>
-                        <div class="info-item">
-                            <h3>שעות פעילות</h3>
-                            <p>שני עד שישי: 9:00 - 18:00</p>
-                            <p>שישי וחגים: בהודעה מוקדמת</p>
-                        </div>
-                    </div>
+                        <button type="submit" class="btn btn-primary btn-large">שלחו הודעה</button>
+                    </form>
+                    <aside class="contact-details">
+                        <h2>אפשר גם ישירות</h2>
+                        <dl>
+                            <dt>טלפון</dt>
+                            <dd><a href="tel:+15550198"><bdi dir="ltr">+1 555-0198</bdi></a></dd>
+                            <dt>דוא״ל</dt>
+                            <dd><a href="mailto:forge@artisaniron.com">forge@artisaniron.com</a></dd>
+                        </dl>
+                        <dl>
+                            <dt>שעות פעילות</dt>
+                            <dd>שני עד שישי: 9:00 - 18:00</dd>
+                            <dd>שישי וחגים: בתיאום מראש</dd>
+                        </dl>
+                    </aside>
                 </div>
             </div>
         </section>

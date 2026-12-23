@@ -1,8 +1,8 @@
 # Demo profile: browse the UI with sample products, no real Firebase data needed.
 # Activate with:  mvn spring-boot:run -Dspring-boot.run.profiles=demo
 #
-# firebase.enabled=false switches DemoHomeController on (it is annotated
-# @ConditionalOnProperty(name = "firebase.enabled", havingValue = "false")).
+# firebase.enabled=false swaps the Firebase repositories for the in-memory
+# ones in DemoDataConfig.
 firebase:
   enabled: false
   database-url: ""

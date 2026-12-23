@@ -2,41 +2,40 @@
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/base}">
 <head>
-    <title>גלריית עבודות - Artisan Iron</title>
+    <title>עבודות</title>
 </head>
 <body>
     <div layout:fragment="content">
-        <section class="gallery-page">
+        <section class="page">
             <div class="container">
-                <h1>גלריית עבודות</h1>
+                <div class="page-head"><h1>עבודות</h1></div>
 
-                <div class="category-filters">
+                <nav class="category-filters" aria-label="סינון לפי קטגוריה">
                     <a th:href="@{/gallery}" class="filter-btn" th:classappend="${selectedCategory == null ? 'active' : ''}">הכל</a>
                     <a th:each="category : ${categories}"
                        th:href="@{/gallery(category=${category.slug})}"
                        th:text="${category.name}"
                        class="filter-btn"
                        th:classappend="${selectedCategory == category.slug ? 'active' : ''}"></a>
-                </div>
+                </nav>
 
-                <div class="products-grid">
-                    <div th:each="product : ${products}" class="product-card">
+                <div class="products-grid" th:unless="${#lists.isEmpty(products)}">
+                    <article th:each="product : ${products}" class="product-card">
                         <div class="product-image">
-                            <img th:src="'data:image/jpeg;base64,' + ${product.imageBase64}"
-                                 th:alt="${product.name}"
-                                 loading="lazy">
+                            <img th:src="'data:image/jpeg;base64,' + ${product.imageBase64}" th:alt="${product.name}" loading="lazy">
                         </div>
                         <div class="product-info">
-                            <h3 th:text="${product.name}"></h3>
-                            <p class="product-materials" th:text="${product.materials}"></p>
-                            <p class="product-price" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 2, 'POINT')} + '₪'"></p>
-                            <a th:href="@{/gallery/{slug}(slug=${product.slug})}" class="btn btn-small">צפה בפרטים</a>
+                            <h3><a th:href="@{/gallery/{slug}(slug=${product.slug})}" th:text="${product.name}"></a></h3>
+                            <p class="product-price" th:text="${#numbers.formatDecimal(product.price, 1, 'COMMA', product.price % 1 == 0 ? 0 : 2, 'POINT')} + ' ₪'"></p>
+                            <p class="product-meta" th:text="${product.materials}"></p>
                         </div>
-                    </div>
+                    </article>
                 </div>
 
                 <div th:if="${#lists.isEmpty(products)}" class="empty-state">
-                    <p>לא נמצאו עבודות בקטגוריה זו</p>
+                    <h2>עוד אין כאן עבודות להצגה</h2>
+                    <p>מחפשים משהו מסוים? ספרו לנו מה צריך ונחזור עם הצעת מחיר.</p>
+                    <a th:href="@{/inquiry}" class="btn btn-primary btn-large">בקשו הצעת מחיר</a>
                 </div>
             </div>
         </section>

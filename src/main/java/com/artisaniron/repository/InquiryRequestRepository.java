@@ -3,6 +3,7 @@ package com.artisaniron.repository;
 import com.artisaniron.model.InquiryRequest;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.FirebaseDatabase;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -10,6 +11,7 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 
 @Repository
+@ConditionalOnProperty(name = "firebase.enabled", havingValue = "true", matchIfMissing = true)
 public class InquiryRequestRepository {
     private final FirebaseDatabase firebaseDatabase;
     private static final String COLLECTION = "inquiries";

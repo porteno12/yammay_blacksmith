@@ -2,28 +2,24 @@
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/base}">
 <head>
-    <title>כניסת מנהל - Artisan Iron</title>
+    <title>כניסת מנהל</title>
 </head>
 <body>
     <div layout:fragment="content">
-        <section class="admin-login" style="padding: 60px 0;">
+        <section class="page admin">
             <div class="container">
-                <h1 style="font-size: 2.5rem; color: #3E2723; margin-bottom: 2rem; text-align: center;">כניסת מנהל</h1>
-
-                <form th:action="@{/admin/login}" method="post" class="form form-large">
-                    <p th:if="${error}" class="error">שם משתמש או סיסמה שגויים</p>
-                    <p th:if="${logoutSuccess}" class="success">התנתקת בהצלחה</p>
-
+                <div class="page-head"><h1>כניסת מנהל</h1></div>
+                <form th:action="@{/admin/login}" method="post" class="form" style="max-width: 420px" data-busy="מתחבר...">
+                    <p th:if="${error}" class="error" role="alert">שם משתמש או סיסמה שגויים</p>
+                    <p th:if="${logoutSuccess}" class="success" role="status">התנתקת בהצלחה</p>
                     <div class="form-group">
                         <label for="username">שם משתמש</label>
-                        <input type="text" id="username" name="username" class="form-input" required autofocus>
+                        <input type="text" id="username" name="username" class="form-input" autocomplete="username" required autofocus>
                     </div>
-
                     <div class="form-group">
                         <label for="password">סיסמה</label>
-                        <input type="password" id="password" name="password" class="form-input" required>
+                        <input type="password" id="password" name="password" class="form-input" autocomplete="current-password" required>
                     </div>
-
                     <button type="submit" class="btn btn-primary btn-large">כניסה</button>
                 </form>
             </div>

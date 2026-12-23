@@ -2,17 +2,17 @@
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/base}">
 <head>
-    <title>הוסף מוצר - Artisan Iron</title>
+    <title>הוספת מוצר</title>
 </head>
 <body>
     <div layout:fragment="content">
-        <section class="admin-product-form" style="padding: 60px 0;">
+        <section class="page admin">
             <div class="container">
-                <h1 style="font-size: 2.5rem; color: #3E2723; margin-bottom: 2rem;">הוסף מוצר חדש</h1>
+                <div class="page-head"><h1>הוספת מוצר</h1></div>
 
-                <form th:action="@{/admin/products}" method="post" enctype="multipart/form-data" class="form" style="max-width: 600px; margin: 0 auto;">
+                <form th:action="@{/admin/products}" method="post" enctype="multipart/form-data" class="form" data-busy="שומר...">
                     <div class="form-group">
-                        <label for="slug">URL Slug</label>
+                        <label for="slug">כתובת באנגלית (slug)</label>
                         <input type="text" id="slug" name="slug" class="form-input" required placeholder="לדוגמה: gate-pompiya">
                     </div>
 
@@ -50,7 +50,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="featured">
+                        <label for="featured" class="check">
                             <input type="checkbox" id="featured" name="featured" value="true">
                             הצג כמוצר מובחר
                         </label>
@@ -61,8 +61,7 @@
                         <input type="number" id="sortOrder" name="sortOrder" class="form-input" value="0">
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-large">שמור</button>
-                    <a th:href="@{/admin/products}" class="btn btn-outline" style="margin-right: 1rem;">ביטול</a>
+                    <div class="btn-row"><button type="submit" class="btn btn-primary btn-large">שמירת מוצר</button><a th:href="@{/admin/products}" class="btn btn-large">ביטול</a></div>
                 </form>
             </div>
         </section>

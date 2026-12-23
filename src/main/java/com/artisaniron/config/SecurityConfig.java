@@ -17,7 +17,8 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    @Value("${admin.password:admin123}")
+    // No default on purpose: the app must not start with a guessable admin password.
+    @Value("${admin.password:}")
     private String adminPassword;
 
     @Bean
@@ -27,6 +28,9 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService(PasswordEncoder passwordEncoder) {
+        if (adminPassword.isBlank()) {
+            throw new IllegalStateException("ADMIN_PASSWORD is not set. Set it before starting the app.");
+        }
         UserDetails admin = User.builder()
                 .username("admin")
                 .password(passwordEncoder.encode(adminPassword))

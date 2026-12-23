@@ -19,3 +19,7 @@ spring:
 
 server:
   port: ${PORT:8080}
+
+# Only for the demo profile, which holds no real data. ADMIN_PASSWORD overrides it.
+admin:
+  password: demo

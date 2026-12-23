@@ -2,16 +2,16 @@
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/base}">
 <head>
-    <title>שגיאה - Yammay Blacksmith</title>
+    <title>משהו נשבר אצלנו</title>
 </head>
 <body>
     <div layout:fragment="content">
-        <section class="error-page" style="padding: 100px 20px; text-align: center;">
+        <section class="statement">
             <div class="container">
-                <h1 style="font-size: 3rem; color: #3E2723; margin-bottom: 1rem;">500</h1>
-                <h2 style="color: #5D4037; margin-bottom: 1rem;">שגיאה בשרת</h2>
-                <p style="font-size: 1.1rem; margin-bottom: 2rem;" th:text="${message} ?: 'קרתה שגיאה בעת עיבוד בקשתך'"></p>
-                <a href="/" class="btn btn-primary">חזור לדף הבית</a>
+                <div class="code" aria-hidden="true">500</div>
+                <h1>משהו נשבר אצלנו</h1>
+                <p>לא הצלחנו לטפל בבקשה. נסו שוב בעוד רגע.</p>
+                <a th:href="@{/}" class="btn btn-primary btn-large">חזרה לדף הבית</a>
             </div>
         </section>
     </div>

@@ -2,71 +2,58 @@
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/base}">
 <head>
-    <title>שירותים - Yammay Blacksmith</title>
+    <title>שירותים</title>
 </head>
 <body>
     <div layout:fragment="content">
-        <section class="services-page">
+        <section class="page">
             <div class="container">
-                <h1>שירותים</h1>
-                <p class="intro">אנחנו מתמחים במגוון רחב של עבודות ברזל מעוצבות</p>
-
-                <div class="services-grid">
-                    <div class="service-card">
-                        <h2>שערים מעוצבים</h2>
-                        <p>
-                            שערים מותאמים במלואם לכניסה הביתית או המסחרית שלך. מניירות עד רעדות מעוצבות,
-                            אנחנו יוצרים שערים שהם הן יפים והן בטוחים.
-                        </p>
-                        <a th:href="@{/inquiry}" class="btn btn-small">בקש הצעה</a>
-                    </div>
-
-                    <div class="service-card">
-                        <h2>מעקות ודירוגים</h2>
-                        <p>
-                            מעקות ברזל מעוצבים למדרגות, מרפסות וגנים. עיצוב בטוח ויפה שמשלים את הסביבה שלך.
-                        </p>
-                        <a th:href="@{/inquiry}" class="btn btn-small">בקש הצעה</a>
-                    </div>
-
-                    <div class="service-card">
+                <div class="page-head">
+                    <h1>שירותים</h1>
+                    <p>מתכנון ראשון ועד תיקון של עבודה קיימת.</p>
+                </div>
+                <ul class="services-list">
+                    <li id="gates">
+                        <h2>שערים</h2>
+                        <p>שערי כניסה לבית ולעסק, מתוכננים ומיוצרים לפי המידות והסגנון שלכם.</p>
+                        <a th:href="@{/inquiry}" class="btn">בקשו הצעה</a>
+                    </li>
+                    <li id="railings">
+                        <h2>מעקות</h2>
+                        <p>מעקות ברזל למדרגות, למרפסות ולגנים. בטוחים, חזקים ומתאימים למקום.</p>
+                        <a th:href="@{/inquiry}" class="btn">בקשו הצעה</a>
+                    </li>
+                    <li id="decor">
                         <h2>עיצוב חיצוני</h2>
-                        <p>
-                            קישוטי גן, פסלונים, שולחנות וחפצי עיצוב אחרים הנעשים מברזל חזק ויפה.
-                        </p>
-                        <a th:href="@{/inquiry}" class="btn btn-small">בקש הצעה</a>
-                    </div>
+                        <p>קישוטי גן, פסלים, שולחנות ופריטי עיצוב מברזל שמחזיקים בחוץ.</p>
+                        <a th:href="@{/inquiry}" class="btn">בקשו הצעה</a>
+                    </li>
+                    <li id="custom">
+                        <h2>לפי הזמנה</h2>
+                        <p>יש לכם רעיון או סקיצה? נבנה אותם מאפס לפי הדרישות שלכם.</p>
+                        <a th:href="@{/inquiry}" class="btn">בקשו הצעה</a>
+                    </li>
+                    <li id="repair">
+                        <h2>תיקון ושדרוג</h2>
+                        <p>שער או פריט קיים שדורש טיפול? אנחנו מתקנים ומשדרגים גם עבודות מורכבות.</p>
+                        <a th:href="@{/inquiry}" class="btn">בקשו הצעה</a>
+                    </li>
+                    <li id="advice">
+                        <h2>ייעוץ עיצובי</h2>
+                        <p>לא בטוחים מה מתאים? נעזור לבחור צורה, חומר וגימור לנכס שלכם.</p>
+                        <a th:href="@{/contact}" class="btn">דברו איתנו</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
-                    <div class="service-card">
-                        <h2>עיצוב מותאם</h2>
-                        <p>
-                            אם יש לך רעיון, אנחנו יכולים לבנות אותו. עבודות מותאמות במלואן לדרישות שלך.
-                        </p>
-                        <a th:href="@{/inquiry}" class="btn btn-small">בקש הצעה</a>
-                    </div>
-
-                    <div class="service-card">
-                        <h2>תיקון והחלפה</h2>
-                        <p>
-                            שערים ועיצוב חיצוני קיים נדרש בתיקון? אנחנו יכולים לשדרג או לתקן אפילו פרויקטים קשי.
-                        </p>
-                        <a th:href="@{/inquiry}" class="btn btn-small">בקש הצעה</a>
-                    </div>
-
-                    <div class="service-card">
-                        <h2>ייעוץ עיצוב</h2>
-                        <p>
-                            צריך עצה על עיצוב הברזל שלך? אנחנו מסייעים לקבוע הרעיונות הטובים ביותר לנכסיך.
-                        </p>
-                        <a th:href="@{/contact}" class="btn btn-small">צור קשר</a>
-                    </div>
+        <section class="cta">
+            <div class="container">
+                <div>
+                    <h2>יש לכם רעיון? נבנה אותו.</h2>
+                    <p>יותר מ-20 שנות ניסיון בעבודות ברזל בהזמנה אישית.</p>
                 </div>
-
-                <div class="services-cta">
-                    <h2>מעוניין בפרויקט?</h2>
-                    <p>צור קשר אתנו היום לצעה חינמית לפרויקט שלך</p>
-                    <a th:href="@{/inquiry}" class="btn btn-primary btn-large">שלח בקשה</a>
-                </div>
+                <a th:href="@{/inquiry}" class="btn btn-heat btn-large">בקשו הצעת מחיר</a>
             </div>
         </section>
     </div>

@@ -3,57 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title layout:title-pattern="$CONTENT_TITLE">Yammay Blacksmith</title>
+    <meta name="theme-color" content="#171718">
+    <meta name="description" content="שערים, מעקות ועבודות ברזל בהזמנה אישית.">
+    <title layout:title-pattern="$CONTENT_TITLE - $LAYOUT_TITLE">סטודיו ימי</title>
+    <link rel="icon" type="image/png" th:href="@{/images/favicon.png}">
+    <link rel="preload" as="font" type="font/woff2" crossorigin th:href="@{/css/fonts/karantina-hebrew.woff2}">
     <link rel="stylesheet" th:href="@{/css/main.css}">
 </head>
 <body>
+    <a href="#main" class="skip-link">דילוג לתוכן</a>
     <header class="header">
-        <nav class="navbar">
+        <nav class="navbar" aria-label="ראשי">
             <div class="container">
-                <div class="navbar-brand">
-                    <a th:href="@{/}" class="logo">
-                        <img src="/images/logo.png" alt="Yammay Blacksmith" class="logo-img">
-                    </a>
-                </div>
-                <ul class="nav-menu">
-                    <li><a th:href="@{/}">דף הבית</a></li>
-                    <li><a th:href="@{/gallery}">גלריית עבודות</a></li>
+                <a th:href="@{/}" class="logo">
+                    <img th:src="@{/images/yammay_logo.svg}" alt="" class="logo-img" width="60" height="60">
+                    <span class="logo-name">סטודיו ימי</span>
+                </a>
+                <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">תפריט</button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a th:href="@{/gallery}">עבודות</a></li>
                     <li><a th:href="@{/services}">שירותים</a></li>
                     <li><a th:href="@{/about}">עלינו</a></li>
                     <li><a th:href="@{/contact}">צור קשר</a></li>
+                    <li><a th:href="@{/inquiry}" class="nav-cta">הצעת מחיר</a></li>
                 </ul>
             </div>
         </nav>
     </header>
 
-    <main layout:fragment="content"></main>
+    <main id="main">
+        <div layout:fragment="content"></div>
+    </main>
 
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Yammay Blacksmith</h3>
-                    <p>אומנות ברזל לשערים ועיצוב חיצוני</p>
-                </div>
-                <div class="footer-section">
-                    <h4>צור קשר</h4>
-                    <p>
-                        <strong>טלפון:</strong> <a href="tel:+15550198">+1 555-0198</a><br>
-                        <strong>דוא״ל:</strong> <a href="mailto:forge@artisaniron.com">forge@artisaniron.com</a>
-                    </p>
-                </div>
-                <div class="footer-section">
-                    <h4>קישורים</h4>
-                    <ul>
-                        <li><a th:href="@{/}">דף הבית</a></li>
-                        <li><a th:href="@{/gallery}">גלריה</a></li>
-                        <li><a th:href="@{/contact}">צור קשר</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Yammay Blacksmith. כל הזכויות שמורות.</p>
-            </div>
+            <ul class="footer-contact">
+                <li><a href="tel:+15550198"><bdi dir="ltr">+1 555-0198</bdi></a></li>
+                <li><a href="mailto:forge@artisaniron.com">forge@artisaniron.com</a></li>
+            </ul>
+            <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> סטודיו ימי</p>
+            <p class="footer-credit">עיצוב ופיתוח: <strong>רוני רובן</strong></p>
         </div>
     </footer>
 

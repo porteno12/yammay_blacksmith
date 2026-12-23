@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>הקובץ גדול מדי</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <section class="statement">
+            <div class="container">
+                <h1>הקובץ גדול מדי</h1>
+                <p>אפשר להעלות תמונות עד 10MB כל אחת. חזרו אחורה ובחרו קובץ קטן יותר.</p>
+                <a th:href="@{/admin/products}" class="btn btn-primary btn-large">חזרה לניהול מוצרים</a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

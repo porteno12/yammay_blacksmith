@@ -1,0 +1,25 @@
+# Demo profile: browse the UI with sample products, no real Firebase data needed.
+# Activate with:  mvn spring-boot:run -Dspring-boot.run.profiles=demo
+#
+# firebase.enabled=false swaps the Firebase repositories for the in-memory
+# ones in DemoDataConfig.
+firebase:
+  enabled: false
+  database-url: ""
+  service-account-json: ""
+
+spring:
+  thymeleaf:
+    cache: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+      - org.springframework.boot.autoconfigure.mail.MailSenderAutoConfiguration
+
+server:
+  port: ${PORT:8080}
+
+# Only for the demo profile, which holds no real data. ADMIN_PASSWORD overrides it.
+admin:
+  password: demo

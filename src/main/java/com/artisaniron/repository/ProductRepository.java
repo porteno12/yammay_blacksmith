@@ -3,6 +3,7 @@ package com.artisaniron.repository;
 import com.artisaniron.model.Product;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.FirebaseDatabase;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -11,6 +12,7 @@ import java.util.Optional;
 import java.util.concurrent.CountDownLatch;
 
 @Repository
+@ConditionalOnProperty(name = "firebase.enabled", havingValue = "true", matchIfMissing = true)
 public class ProductRepository {
     private final FirebaseDatabase firebaseDatabase;
     private static final String COLLECTION = "products";
@@ -132,11 +134,11 @@ public class ProductRepository {
             key = firebaseDatabase.getReference(COLLECTION).push().getKey();
         }
         product.setId(key);
-        firebaseDatabase.getReference(COLLECTION).child(key).setValueAsync(product);
+        firebaseDatabase.getReference(COLLECTION).child(key).setValue(product, (error, ref) -> {});
         return product;
     }
 
     public void delete(String id) {
-        firebaseDatabase.getReference(COLLECTION).child(id).removeValueAsync();
+        firebaseDatabase.getReference(COLLECTION).child(id).removeValue((error, ref) -> {});
     }
 }

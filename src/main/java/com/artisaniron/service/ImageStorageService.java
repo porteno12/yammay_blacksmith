@@ -10,7 +10,10 @@ import org.slf4j.LoggerFactory;
 import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
 import javax.imageio.stream.ImageInputStream;
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -60,6 +63,7 @@ public class ImageStorageService {
             Dimension dimension = probeDimensions(original);
             var builder = Thumbnails.of(new ByteArrayInputStream(original))
                     .useExifOrientation(true)
+                    .addFilter(ImageStorageService::onWhite)
                     .outputFormat("jpg")
                     .outputQuality(quality);
 
@@ -72,19 +76,28 @@ public class ImageStorageService {
             builder.toOutputStream(outputStream);
         } catch (IOException e) {
             logger.warn("Failed to decode/resize uploaded image", e);
-            throw new InvalidImageException("הקובץ שהועלה אינו תמונה תקינה", e);
+            throw new InvalidImageException("אי אפשר לקרוא את התמונה. אפשר להעלות קובצי JPG או PNG.", e);
         }
         return outputStream.toByteArray();
+    }
+
+    // JPEG has no transparency. Without this, transparent areas turn black and hide black ironwork.
+    private static BufferedImage onWhite(BufferedImage image) {
+        BufferedImage result = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
+        Graphics2D graphics = result.createGraphics();
+        graphics.drawImage(image, 0, 0, Color.WHITE, null);
+        graphics.dispose();
+        return result;
     }
 
     private Dimension probeDimensions(byte[] imageBytes) throws IOException {
         try (ImageInputStream iis = ImageIO.createImageInputStream(new ByteArrayInputStream(imageBytes))) {
             if (iis == null) {
-                throw new InvalidImageException("הקובץ שהועלה אינו תמונה תקינה");
+                throw new InvalidImageException("אי אפשר לקרוא את התמונה. אפשר להעלות קובצי JPG או PNG.");
             }
             Iterator<ImageReader> readers = ImageIO.getImageReaders(iis);
             if (!readers.hasNext()) {
-                throw new InvalidImageException("הקובץ שהועלה אינו תמונה תקינה");
+                throw new InvalidImageException("אי אפשר לקרוא את התמונה. אפשר להעלות קובצי JPG או PNG.");
             }
             ImageReader reader = readers.next();
             try {

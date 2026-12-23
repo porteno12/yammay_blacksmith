@@ -2,45 +2,64 @@
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/base}">
 <head>
-    <title>דף הבית - Yammay Blacksmith</title>
+    <title>עבודות ברזל בהזמנה אישית</title>
 </head>
 <body>
     <div layout:fragment="content">
         <section class="hero">
-            <div class="hero-content">
-                <h1>אומנות ברזל מסורתית</h1>
-                <p>שערים מעוצבים ועיצוב חיצוני ייחודי</p>
-                <div class="hero-buttons">
-                    <a th:href="@{/gallery}" class="btn btn-primary">צפה בגלריה</a>
-                    <a th:href="@{/inquiry}" class="btn btn-secondary">בקש עבודה מותאמת</a>
+            <div class="container">
+                <div class="hero-copy">
+                    <h1>ברזל, אש<br>ופטיש</h1>
+                    <p>שערים, מעקות ועבודות ברזל בהזמנה אישית, בטכניקות מסורתיות ובעיצוב של היום.</p>
+                    <div class="btn-row">
+                        <a th:href="@{/inquiry}" class="btn btn-primary btn-large">בקשו הצעת מחיר</a>
+                        <a th:href="@{/gallery}" class="btn btn-large">לכל העבודות</a>
+                    </div>
                 </div>
+                <img th:src="@{/images/yammay_logo.svg}" alt="" class="hero-mark">
             </div>
         </section>
 
-        <section class="featured-products">
+        <section class="makes">
             <div class="container">
-                <h2>עבודות מובחרות</h2>
+                <h2>מה אנחנו בונים</h2>
+                <ul class="makes-list">
+                    <li><a th:href="@{/services} + '#gates'"><strong>שערים</strong><span>שערי כניסה לבית ולעסק</span></a></li>
+                    <li><a th:href="@{/services} + '#railings'"><strong>מעקות</strong><span>למדרגות, למרפסות ולגנים</span></a></li>
+                    <li><a th:href="@{/services} + '#decor'"><strong>עיצוב חיצוני</strong><span>ריהוט, פסלים ופריטים לגן</span></a></li>
+                    <li><a th:href="@{/services} + '#custom'"><strong>לפי הזמנה</strong><span>מביאים רעיון, אנחנו בונים</span></a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="featured-products" th:unless="${#lists.isEmpty(featuredProducts)}">
+            <div class="container">
+                <div class="section-head">
+                    <h2>עבודות נבחרות</h2>
+                    <a th:href="@{/gallery}" class="btn">לכל העבודות</a>
+                </div>
                 <div class="products-grid">
-                    <div th:each="product : ${featuredProducts}" class="product-card">
+                    <article th:each="product : ${featuredProducts}" class="product-card">
                         <div class="product-image">
                             <img th:src="'data:image/jpeg;base64,' + ${product.imageBase64}" th:alt="${product.name}" loading="lazy">
                         </div>
                         <div class="product-info">
-                            <h3 th:text="${product.name}"></h3>
-                            <p class="product-category" th:text="${product.categorySlug}"></p>
-                            <p class="product-price" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 2, 'POINT')} + '₪'"></p>
-                            <a th:href="@{/gallery/{slug}(slug=${product.slug})}" class="btn btn-small">צפה בפרטים</a>
+                            <h3><a th:href="@{/gallery/{slug}(slug=${product.slug})}" th:text="${product.name}"></a></h3>
+                            <p class="product-price" th:text="${#numbers.formatDecimal(product.price, 1, 'COMMA', product.price % 1 == 0 ? 0 : 2, 'POINT')} + ' ₪'"></p>
+                            <p class="product-meta" th:text="${@productService.getCategoryBySlug(product.categorySlug).orElse(null)?.name}"></p>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
         <section class="cta">
             <div class="container">
-                <h2>יש לך רעיון? בואו נעשה את זה</h2>
-                <p>עם יותר מ-20 שנים של ניסיון, אנחנו יכולים להביא לחיים כל עיצוב</p>
-                <a th:href="@{/inquiry}" class="btn btn-primary btn-large">התחל פרויקט חדש</a>
+                <div>
+                    <h2>יש לכם רעיון? נבנה אותו.</h2>
+                    <p>יותר מ-20 שנות ניסיון בעבודות ברזל בהזמנה אישית.</p>
+                </div>
+                <a th:href="@{/inquiry}" class="btn btn-heat btn-large">בקשו הצעת מחיר</a>
             </div>
         </section>
     </div>
